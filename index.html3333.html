@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spotlight 3 — Module 4, Unit 7b (стр. 62–63) — Яркий выпуск</title>
+<style>
+  :root {
+    --bg-grad: linear-gradient(135deg, #00c6ff 0%, #0072ff 30%, #7928ca 65%, #ff0080 100%);
+    --card: #ffffff;
+    --primary: #ff006e;
+    --primary-dark: #c90056;
+    --secondary: #00d2ff;
+    --secondary-dark: #0095b6;
+    --accent: #ffbe0b;
+    --purple: #8338ec;
+    --purple-dark: #5e17eb;
+    --orange: #fb5607;
+    --green: #00b894;
+    --text: #14112b;
+    --muted: #4a4766;
+    --success: #00b894;
+    --danger: #ff0055;
+    --shadow: 0 14px 32px rgba(20, 17, 43, 0.25);
+    --radius: 24px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+
+  body {
+    background: var(--bg-grad);
+    background-attachment: fixed;
+    min-height: 100vh;
+    color: var(--text);
+    padding: 16px;
+    padding-bottom: 64px;
+  }
+
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  header {
+    background: linear-gradient(120deg, #ffbe0b 0%, #fb5607 45%, #ff006e 100%);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 18px;
+    border: 4px solid #ffffff;
+    color: #ffffff;
+  }
+
+  .title-block h1 {
+    font-size: 1.48rem;
+    font-weight: 900;
+    color: #ffffff;
+    text-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .title-block p {
+    font-size: 0.94rem;
+    font-weight: 800;
+    color: #fff8db;
+    margin-top: 3px;
+  }
+
+  .controls-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .star-badge {
+    background: #ffffff;
+    border: 3px solid #ffbe0b;
+    color: #d90429;
+    font-weight: 900;
+    padding: 9px 18px;
+    border-radius: 999px;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.2);
+  }
+
+  .btn {
+    border: none;
+    border-radius: 16px;
+    padding: 12px 19px;
+    font-weight: 900;
+    font-size: 0.96rem;
+    cursor: pointer;
+    transition: transform 0.12s, box-shadow 0.12s, filter 0.2s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .btn:hover:not(:disabled) { filter: brightness(1.06); }
+  .btn:active:not(:disabled) { transform: scale(0.96); }
+  .btn-primary { background: linear-gradient(135deg, #ff006e, #fb5607); color: #fff; box-shadow: 0 5px 0 #b5004e; }
+  .btn-secondary { background: linear-gradient(135deg, #00b894, #00cec9); color: #fff; box-shadow: 0 5px 0 #008066; }
+  .btn-purple { background: linear-gradient(135deg, #8338ec, #3a86ff); color: #fff; box-shadow: 0 5px 0 #5616b8; }
+  .btn-outline { background: #ffffff; color: #5e17eb; border: 3px solid #ffffff; box-shadow: 0 4px 0 rgba(0,0,0,0.18); }
+  .btn-outline.active { background: #ffbe0b; color: #14112b; border-color: #ffffff; box-shadow: 0 4px 0 #c98f00; }
+
+  nav.tabs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .tab-btn {
+    background: rgba(255, 255, 255, 0.94);
+    border: 3px solid #ffffff;
+    border-radius: 18px;
+    padding: 13px 10px;
+    font-weight: 900;
+    font-size: 0.92rem;
+    color: var(--text);
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.16);
+    transition: all 0.2s;
+    text-align: center;
+  }
+
+  .tab-btn:nth-child(1).active { background: linear-gradient(135deg, #ffbe0b, #fb5607); color: #fff; }
+  .tab-btn:nth-child(2).active { background: linear-gradient(135deg, #ff006e, #ff4d6d); color: #fff; }
+  .tab-btn:nth-child(3).active { background: linear-gradient(135deg, #0072ff, #00c6ff); color: #fff; }
+  .tab-btn:nth-child(4).active { background: linear-gradient(135deg, #00b894, #00cec9); color: #fff; }
+  .tab-btn:nth-child(5).active { background: linear-gradient(135deg, #8338ec, #ff0080); color: #fff; }
+  .tab-btn:nth-child(6).active { background: linear-gradient(135deg, #f77f00, #fcbf49); color: #fff; }
+
+  .tab-btn.active {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.28);
+  }
+
+  .screen { display: none; animation: fadeIn 0.25s ease; }
+  .screen.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card {
+    background: #ffffff;
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+    border: 4px solid #ffbe0b;
+  }
+
+  .card h2 {
+    font-size: 1.38rem;
+    font-weight: 900;
+    margin-bottom: 8px;
+    color: #8338ec;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 0.96rem;
+    margin-bottom: 18px;
+    line-height: 1.45;
+    font-weight: 600;
+  }
+
+  /* Шпаргалка - сочные блоки */
+  .rule-box {
+    background: linear-gradient(135deg, #ffbe0b, #ff9f1c);
+    color: #14112b;
+    border-left: 8px solid #fb5607;
+    border-radius: 18px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    box-shadow: 0 6px 16px rgba(251, 86, 7, 0.22);
+  }
+
+  .rule-box h3 { color: #7f1d1d; margin-bottom: 8px; font-size: 1.1rem; font-weight: 900; }
+  .rule-box ul { padding-left: 20px; line-height: 1.65; font-size: 0.96rem; font-weight: 600; }
+  .rule-box code { background: #ffffff; padding: 2px 8px; border-radius: 8px; font-weight: 900; color: #ff006e; }
+
+  .rule-box.purple-box {
+    background: linear-gradient(135deg, #8338ec, #3a86ff);
+    color: #ffffff;
+    border-left: 8px solid #ff006e;
+  }
+  .rule-box.purple-box h3 { color: #ffbe0b; }
+
+  .rule-box.green-box {
+    background: linear-gradient(135deg, #00b894, #00cec9);
+    color: #ffffff;
+    border-left: 8px solid #006266;
+  }
+  .rule-box.green-box h3 { color: #fff8db; }
+
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 13px;
+    margin-top: 14px;
+  }
+
+  .vocab-card {
+    border-radius: 20px;
+    padding: 15px 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 3px solid #ffffff;
+    box-shadow: 0 7px 16px rgba(0,0,0,0.14);
+    color: #ffffff;
+  }
+
+  .vocab-card:nth-child(4n+1) { background: linear-gradient(145deg, #ff006e, #ff5400); }
+  .vocab-card:nth-child(4n+2) { background: linear-gradient(145deg, #3a86ff, #00bbf9); }
+  .vocab-card:nth-child(4n+3) { background: linear-gradient(145deg, #8338ec, #c77dff); }
+  .vocab-card:nth-child(4n+4) { background: linear-gradient(145deg, #00b894, #00cec9); }
+
+  .vocab-card:hover { transform: translateY(-4px) scale(1.03); box-shadow: 0 12px 24px rgba(0,0,0,0.22); }
+
+  .vocab-emoji { font-size: 2.5rem; display: block; margin-bottom: 5px; }
+  .vocab-en { font-weight: 900; font-size: 1.04rem; color: #ffffff; text-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+  .vocab-ru { font-size: 0.88rem; color: #fff8db; font-weight: 700; margin-top: 2px; }
+
+  /* Игровой блок */
+  .progress-wrap {
+    background: #e2e8f0;
+    height: 14px;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 18px;
+    border: 2px solid #8338ec;
+  }
+
+  .progress-fill {
+    background: linear-gradient(90deg, #ff006e, #ffbe0b, #00b894, #3a86ff);
+    height: 100%;
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+
+  .toy-stage {
+    text-align: center;
+    background: linear-gradient(145deg, #eef2ff 0%, #fce7f3 50%, #fef3c7 100%);
+    border-radius: 22px;
+    padding: 22px;
+    margin-bottom: 16px;
+    border: 3px solid #8338ec;
+  }
+
+  .big-emoji { font-size: 4.5rem; display: block; margin-bottom: 8px; }
+  .prompt-text { font-size: 1.22rem; font-weight: 900; margin-bottom: 10px; color: var(--text); }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 12px;
+  }
+
+  .opt-btn {
+    background: linear-gradient(135deg, #3a86ff, #8338ec);
+    border: 3px solid #ffffff;
+    border-radius: 18px;
+    padding: 16px 14px;
+    font-size: 1.05rem;
+    font-weight: 900;
+    cursor: pointer;
+    transition: all 0.15s;
+    color: #ffffff;
+    box-shadow: 0 5px 0 #4c1d95;
+  }
+
+  .opt-btn:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-2px); }
+  .opt-btn.correct { background: linear-gradient(135deg, #00b894, #00e676); border-color: #ffffff; color: #ffffff; box-shadow: 0 5px 0 #00796b; }
+  .opt-btn.wrong { background: linear-gradient(135deg, #ff0055, #ff5252); border-color: #ffffff; color: #ffffff; box-shadow: 0 5px 0 #b71c1c; }
+
+  .feedback {
+    margin-top: 14px;
+    padding: 14px 16px;
+    border-radius: 16px;
+    font-weight: 900;
+    text-align: center;
+    display: none;
+    font-size: 1.02rem;
+  }
+
+  .feedback.show { display: block; }
+  .feedback.ok { background: #00b894; color: #ffffff; border: 3px solid #ffffff; }
+  .feedback.err { background: #ff0055; color: #ffffff; border: 3px solid #ffffff; }
+
+  .distance-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 14px;
+    margin: 12px auto;
+    max-width: 440px;
+    border: 3px solid #ff006e;
+    font-size: 1.12rem;
+    font-weight: 900;
+  }
+
+  .dist-near { color: #00b894; }
+  .dist-far { color: #ff006e; letter-spacing: 3px; }
+
+  .train-banner {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+
+  .train-pill {
+    padding: 10px 20px;
+    border-radius: 16px;
+    font-weight: 900;
+    font-size: 1.05rem;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+
+  /* Конструктор диалога */
+  .sentence-slot {
+    min-height: 60px;
+    background: #ffffff;
+    border: 3px dashed #ff006e;
+    border-radius: 16px;
+    padding: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+  }
+
+  .word-chip {
+    background: linear-gradient(135deg, #ff006e, #fb5607);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-weight: 900;
+    cursor: pointer;
+    user-select: none;
+    box-shadow: 0 4px 0 #9d0208;
+  }
+
+  .word-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+
+  .word-bank .word-chip {
+    background: linear-gradient(135deg, #ffbe0b, #fb8500);
+    color: #14112b;
+    border: 2px solid #ffffff;
+    box-shadow: 0 4px 0 #c96a00;
+  }
+
+  /* Насыщенный яркий сертификат */
+  .cert-settings {
+    background: linear-gradient(135deg, #3a86ff, #8338ec);
+    color: #ffffff;
+    border-radius: 18px;
+    padding: 18px;
+    margin-bottom: 18px;
+    border: 3px solid #ffbe0b;
+  }
+
+  .form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .form-group {
+    flex: 1 1 210px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .form-group label { font-size: 0.9rem; font-weight: 900; color: #ffbe0b; }
+  .form-group input, .form-group select {
+    padding: 11px 14px;
+    border-radius: 12px;
+    border: 3px solid #ffffff;
+    font-size: 0.98rem;
+    font-weight: 800;
+    background: #fff;
+    color: #14112b;
+  }
+
+  .certificate-paper {
+    background: linear-gradient(135deg, #ff006e 0%, #fb5607 25%, #ffbe0b 50%, #00b894 75%, #3a86ff 100%);
+    border-radius: 26px;
+    padding: 14px;
+    box-shadow: 0 18px 40px rgba(131, 56, 236, 0.35);
+  }
+
+  .certificate-inner {
+    background: linear-gradient(180deg, #fffdf5 0%, #fff0f6 50%, #eff6ff 100%);
+    border-radius: 18px;
+    padding: 32px 22px;
+    text-align: center;
+    border: 4px dashed #ffbe0b;
+  }
+
+  .cert-ribbon {
+    display: inline-block;
+    background: linear-gradient(90deg, #ff006e, #8338ec, #3a86ff);
+    color: #fff;
+    font-weight: 900;
+    font-size: 0.9rem;
+    padding: 8px 22px;
+    border-radius: 999px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    box-shadow: 0 5px 14px rgba(255, 0, 110, 0.35);
+  }
+
+  .cert-locked {
+    filter: blur(4px);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .lock-overlay {
+    background: linear-gradient(135deg, #ff006e, #fb5607);
+    color: #ffffff;
+    border: 4px solid #ffbe0b;
+    border-radius: 18px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 18px;
+  }
+
+  .cert-title {
+    font-size: 2.2rem;
+    font-weight: 900;
+    background: linear-gradient(90deg, #ff006e, #fb5607, #8338ec, #0072ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .cert-name {
+    font-size: 1.9rem;
+    font-weight: 900;
+    color: #ffffff;
+    background: linear-gradient(135deg, #8338ec, #ff006e);
+    border: 4px solid #ffbe0b;
+    border-radius: 18px;
+    display: inline-block;
+    padding: 10px 34px;
+    margin: 16px 0;
+    box-shadow: 0 8px 20px rgba(131, 56, 236, 0.3);
+  }
+
+  .cert-stars {
+    display: inline-block;
+    background: linear-gradient(135deg, #ffbe0b, #fb5607);
+    border: 3px solid #ffffff;
+    border-radius: 999px;
+    padding: 9px 26px;
+    font-size: 1.4rem;
+    margin: 14px 0;
+    color: #ffffff;
+    font-weight: 900;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.25);
+    box-shadow: 0 6px 16px rgba(251, 86, 7, 0.35);
+  }
+
+  .cert-badges-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+  }
+
+  .mini-pill {
+    background: linear-gradient(135deg, #3a86ff, #00bbf9);
+    color: #ffffff;
+    border-radius: 999px;
+    padding: 6px 15px;
+    font-size: 0.88rem;
+    font-weight: 900;
+  }
+
+  @media print {
+    body * { visibility: hidden; }
+    #certificatePrintable, #certificatePrintable * { visibility: visible; }
+    #certificatePrintable {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 100%;
+      box-shadow: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="title-block">
+      <h1>🚂 A / An, This / That &amp; Letter Oo!</h1>
+      <p>Spotlight 3 • Module 4 • Unit 7b (стр. 62–63)</p>
+    </div>
+    <div class="controls-bar">
+      <button class="btn btn-outline" id="musicBtn" onclick="toggleMusic()">🎵 Музыка: Выкл</button>
+      <div class="star-badge">⭐ <span id="starCount">0</span> / <span id="targetDisplay">500</span></div>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" onclick="switchTab('cheatsheet', this)">📖 Шпаргалка</button>
+    <button class="tab-btn" onclick="switchTab('game1', this)">1. Поезда A / An</button>
+    <button class="tab-btn" onclick="switchTab('game2', this)">2. This / That</button>
+    <button class="tab-btn" onclick="switchTab('game3', this)">3. Буква Oo</button>
+    <button class="tab-btn" onclick="switchTab('game4', this)">4. Whose is this?</button>
+    <button class="tab-btn" onclick="switchTab('cert', this)">🏆 Сертификат</button>
+  </nav>
+
+  <!-- ШПАРГАЛКА -->
+  <section id="cheatsheet" class="screen active">
+    <div class="card">
+      <h2>📖 Шпаргалка: все правила и слова урока 7b (стр. 62–63)</h2>
+      <p class="subtitle">Нажимай на любые яркие карточки ниже, чтобы услышать правильное английское произношение слов и рифмовок!</p>
+
+      <div class="rule-box">
+        <h3>🚂 Правило 1: Артикли <code>a</code> и <code>an</code> (Упр. 1, стр. 62)</h3>
+        <ul>
+          <li><code>a</code> ставим перед словами с <b>согласного звука</b>: <code>a ball</code>, <code>a tea set</code>, <code>a pencil</code>, <code>a ruler</code>, <code>a rocking horse</code>.</li>
+          <li><code>an</code> ставим перед словами с <b>гласного звука</b> (<b>a, e, i, o, u</b>): <code>an apple</code>, <code>an egg</code>, <code>an animal</code>, <code>an orange</code>, <code>an umbrella</code>.</li>
+        </ul>
+      </div>
+
+      <div class="rule-box purple-box">
+        <h3>👉 Правило 2: <code>This is...</code> или <code>That is...</code> (Упр. 2, стр. 62)</h3>
+        <ul>
+          <li><code>This is...</code> — Это... (предмет находится <b>близко</b>, рука рядом с ним: <i>This is a doll</i>).</li>
+          <li><code>That is...</code> — То / вон то... (предмет находится <b>далеко</b>, рука указывает издалека: <i>That is an elephant</i>).</li>
+        </ul>
+      </div>
+
+      <div class="rule-box green-box">
+        <h3>🔤 Правило 3: Чтение буквы <code>Oo</code> — звуки [əʊ] и [ɒ] (Упр. 3–4, стр. 63)</h3>
+        <ul>
+          <li><b>Открытый слог — звук <code>[əʊ]</code> (как в алфавите «оу»):</b> <code>Rose</code>, <code>close</code>, <code>go</code>, <code>home</code>, <code>nose</code>, <code>open</code>, <code>no</code>.</li>
+          <li><b>Закрытый слог — звук <code>[ɒ]</code> (краткий «о»):</b> <code>Bob</code>, <code>dog</code>, <code>frog</code>, <code>toy</code>, <code>box</code>, <code>hot</code>, <code>doll</code>.</li>
+          <li>
+            <button class="btn btn-outline" style="margin-top:8px; padding:7px 14px; font-size:0.9rem;" onclick="speakEnglish('Rose, close your book and go home. Bob, put the dog and the frog into the toy box.')">
+              🔊 Послушать скороговорки из Упр. 3
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <h3 style="margin-top:16px; color:#ff006e; font-weight:900; font-size:1.15rem;">🔊 Слова урока (нажми, чтобы послушать):</h3>
+      <div class="vocab-grid" id="vocabGrid"></div>
+    </div>
+  </section>
+
+  <!-- ИГРА 1: ПОЕЗДА A / AN -->
+  <section id="game1" class="screen">
+    <div class="card">
+      <h2>🚂 Игра 1: Посади слово на правильный поезд! (Упр. 1, стр. 62)</h2>
+      <p class="subtitle">Выбери, в какой вагончик посадить каждое слово: поезд <b>A</b> (согласный звук) или поезд <b>AN</b> (гласный звук) (<b>+20 ⭐</b>).</p>
+      <div class="train-banner">
+        <span class="train-pill" style="background:linear-gradient(135deg,#ffbe0b,#fb5607);">🚂 Поезд A (согласный)</span>
+        <span class="train-pill" style="background:linear-gradient(135deg,#ff006e,#8338ec);">🚂 Поезд AN (гласный: a, e, i, o, u)</span>
+      </div>
+      <div class="progress-wrap"><div class="progress-fill" id="prog1"></div></div>
+      <div id="game1Area"></div>
+    </div>
+  </section>
+
+  <!-- ИГРА 2: THIS IS / THAT IS -->
+  <section id="game2" class="screen">
+    <div class="card">
+      <h2>👉 Игра 2: This is... или That is...? (Упр. 2, стр. 62)</h2>
+      <p class="subtitle">Посмотри на расстояние от руки до предмета и выбери правильное начало предложения из 8 заданий учебника (<b>+20 ⭐</b>).</p>
+      <div class="progress-wrap"><div class="progress-fill" id="prog2"></div></div>
+      <div id="game2Area"></div>
+    </div>
+  </section>
+
+  <!-- ИГРА 3: БУКВА Oo [əʊ] или [ɒ] -->
+  <section id="game3" class="screen">
+    <div class="card">
+      <h2>🔤 Игра 3: Звуки буквы Oo — [əʊ] или [ɒ]? (Упр. 3–4, стр. 63)</h2>
+      <p class="subtitle">Распредели слова из таблицы учебника (<i>nose, close, frog, dog, open, hot, box, home, doll, no</i>) по двум колонкам звуков! (<b>+25 ⭐</b>)</p>
+      <div class="progress-wrap"><div class="progress-fill" id="prog3"></div></div>
+      <div id="game3Area"></div>
+    </div>
+  </section>
+
+  <!-- ИГРА 4: ДАВАЙ ПОИГРАЕМ! WHOSE IS THIS? -->
+  <section id="game4" class="screen">
+    <div class="card">
+      <h2>🎲 Игра 4: «Давай поиграем!» — Whose is this? (Упр. 5, стр. 63)</h2>
+      <p class="subtitle">Собери мини-диалоги по образцу учебника: «Whose is this? — It’s Anna’s / Larry’s / Lulu’s / Mum’s»! (<b>+25 ⭐</b>)</p>
+      <div class="progress-wrap"><div class="progress-fill" id="prog4"></div></div>
+      <div id="game4Area"></div>
+    </div>
+  </section>
+
+  <!-- СЕРТИФИКАТ -->
+  <section id="cert" class="screen">
+    <div class="card">
+      <h2>🏆 Яркий сертификат за прохождение темы</h2>
+      <p class="subtitle">Набери необходимое количество звёзд в играх, чтобы открыть именную праздничную грамоту. Порог звёзд можно выбрать ниже.</p>
+
+      <div class="cert-settings">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="studentNameInput">Имя и фамилия ученика:</label>
+            <input type="text" id="studentNameInput" placeholder="Например: Амина Ибрагимова" oninput="updateCertificate()">
+          </div>
+          <div class="form-group">
+            <label for="starThresholdInput">Порог звёзд для открытия:</label>
+            <select id="starThresholdInput" onchange="updateThreshold()">
+              <option value="200">200 звёзд (Разминка)</option>
+              <option value="350">350 звёзд (Хороший результат)</option>
+              <option value="500" selected>500 звёзд (Супер-чемпион)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="lockNotice" class="lock-overlay">
+        <h3 style="font-size:1.2rem;">🔒 Сертификат пока закрыт</h3>
+        <p style="margin-top:6px; font-weight:700;">У тебя сейчас <b><span id="curStarsNotice">0</span> ⭐</b>, а нужно <b><span id="reqStarsNotice">500</span> ⭐</b>. Сыграй в мини-игры ещё раз, чтобы собрать все звёзды!</p>
+      </div>
+
+      <div id="certificatePrintable" class="certificate-paper cert-locked">
+        <div class="certificate-inner">
+          <div class="cert-ribbon">🌟 Spotlight 3 • Module 4 • Unit 7b 🌟</div>
+          <div style="font-size:2.8rem; margin: 4px 0;">🏆🚂🍎🐸👑</div>
+          <div class="cert-title">Сертификат Супер-Знатока</div>
+          <p style="color:#ff006e; font-weight:900; font-size:1.08rem;">Тема: «A / An, This / That &amp; Letter Oo» (стр. 62–63)</p>
+          <p style="margin-top:14px; font-size:1.08rem; font-weight:800; color:#1e1b4b;">Настоящей яркой грамотой награждается</p>
+          <div class="cert-name" id="certStudentName">Ученик 3 класса</div>
+          <p style="max-width:540px; margin:0 auto; line-height:1.55; color:#1e293b; font-weight:700;">
+            за отличное освоение артиклей <i>a / an</i>, указательных местоимений <i>This is / That is</i> и правил чтения буквы <i>Oo</i> ([əʊ] и [ɒ])!
+          </p>
+          <div class="cert-stars">⭐ Набрано: <span id="certStarsEarned">0</span> ⭐</div>
+          <div class="cert-badges-row">
+            <span class="mini-pill">🚂 a / an</span>
+            <span class="mini-pill" style="background:linear-gradient(135deg,#ff006e,#fb5607);">👉 This is / That is</span>
+            <span class="mini-pill" style="background:linear-gradient(135deg,#00b894,#00cec9);">🔤 Oo [əʊ] / [ɒ]</span>
+            <span class="mini-pill" style="background:linear-gradient(135deg,#8338ec,#c77dff);">🎲 Whose is this?</span>
+          </div>
+          <p style="font-size:0.9rem; color:#4a4766; font-weight:800; margin-top:16px;" id="certDate"></p>
+        </div>
+      </div>
+
+      <div style="text-align:center; margin-top:18px;">
+        <button class="btn btn-primary" id="printCertBtn" onclick="window.print()" disabled>🖨️ Распечатать / Сохранить в PDF</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+// === ДАННЫЕ УРОКА (Spotlight 3, Module 4, Unit 7b, стр. 62-63) ===
+const vocabList = [
+  { en: "a tea set", ru: "чайный сервиз", emoji: "🫖" },
+  { en: "an egg", ru: "яйцо", emoji: "🥚" },
+  { en: "an animal", ru: "животное", emoji: "🐘" },
+  { en: "a pencil", ru: "карандаш", emoji: "✏️" },
+  { en: "a ruler", ru: "линейка", emoji: "📏" },
+  { en: "an umbrella", ru: "зонт", emoji: "☂️" },
+  { en: "a rocking horse", ru: "лошадка-качалка", emoji: "🐎" },
+  { en: "an orange", ru: "апельсин", emoji: "🍊" },
+  { en: "an apple", ru: "яблоко", emoji: "🍎" },
+  { en: "a ball", ru: "мяч", emoji: "⚽" },
+  { en: "a train", ru: "поезд", emoji: "🚂" },
+  { en: "a pencil case", ru: "пенал", emoji: "👝" },
+  { en: "a banana", ru: "банан", emoji: "🍌" },
+  { en: "a frog", ru: "лягушка", emoji: "🐸" }
+];
+
+const trainWords = [
+  { word: "tea set", art: "a", ru: "чайный сервиз", emoji: "🫖" },
+  { word: "egg", art: "an", ru: "яйцо", emoji: "🥚" },
+  { word: "animal", art: "an", ru: "животное", emoji: "🐘" },
+  { word: "pencil", art: "a", ru: "карандаш", emoji: "✏️" },
+  { word: "ruler", art: "a", ru: "линейка", emoji: "📏" },
+  { word: "umbrella", art: "an", ru: "зонт", emoji: "☂️" },
+  { word: "rocking horse", art: "a", ru: "лошадка-качалка", emoji: "🐎" },
+  { word: "orange", art: "an", ru: "апельсин", emoji: "🍊" },
+  { word: "apple", art: "an", ru: "яблоко", emoji: "🍎" },
+  { word: "ball", art: "a", ru: "мяч", emoji: "⚽" }
+];
+
+const thisThatItems = [
+  { num: 1, phrase: "a tea set", dist: "near", ans: "This is", emoji: "🫖", ru: "Рука близко к чайному сервизу" },
+  { num: 2, phrase: "an apple", dist: "far", ans: "That is", emoji: "🍎", ru: "Рука указывает на яблоко издалека" },
+  { num: 3, phrase: "a train", dist: "far", ans: "That is", emoji: "🚂", ru: "Рука указывает на поезд издалека" },
+  { num: 4, phrase: "a ball", dist: "near", ans: "This is", emoji: "⚽", ru: "Рука близко к мячу" },
+  { num: 5, phrase: "a ruler", dist: "near", ans: "This is", emoji: "📏", ru: "Рука близко к линейке" },
+  { num: 6, phrase: "an egg", dist: "far", ans: "That is", emoji: "🥚", ru: "Рука указывает на яйцо издалека" },
+  { num: 7, phrase: "a pencil case", dist: "near", ans: "This is", emoji: "👝", ru: "Рука близко к пеналу" },
+  { num: 8, phrase: "a banana", dist: "far", ans: "That is", emoji: "🍌", ru: "Рука указывает на банан издалека" }
+];
+
+const phonicsWords = [
+  { word: "nose", sound: "ou", ru: "нос", emoji: "👃" },
+  { word: "close", sound: "ou", ru: "закрывать", emoji: "📕" },
+  { word: "frog", sound: "o", ru: "лягушка", emoji: "🐸" },
+  { word: "dog", sound: "o", ru: "собака", emoji: "🐶" },
+  { word: "open", sound: "ou", ru: "открывать", emoji: "📖" },
+  { word: "hot", sound: "o", ru: "горячий / жаркий", emoji: "☀️" },
+  { word: "box", sound: "o", ru: "коробка", emoji: "📦" },
+  { word: "home", sound: "ou", ru: "дом / домой", emoji: "🏠" },
+  { word: "doll", sound: "o", ru: "кукла", emoji: "🪆" },
+  { word: "no", sound: "ou", ru: "нет", emoji: "🚫" }
+];
+
+const whoseTasks = [
+  { ru: "Чей это? — Это Анны. (образец из упр. 5)", words: ["Whose", "is", "this?", "It's", "Anna's."] },
+  { ru: "Чья это линейка? — Она Ларри.", words: ["Whose", "is", "this", "ruler?", "It's", "Larry's."] },
+  { ru: "Чей это пенал? — Он Лулу.", words: ["Whose", "is", "this", "pencil", "case?", "It's", "Lulu's."] },
+  { ru: "Чей это чайный сервиз? — Он мамин.", words: ["Whose", "is", "this", "tea", "set?", "It's", "Mum's."] },
+  { ru: "Боб, положи собаку и лягушку в коробку для игрушек.", words: ["Bob,", "put", "the", "dog", "and", "the", "frog", "into", "the", "toy", "box."] }
+];
+
+// === АУДИО И ЗВЁЗДЫ ===
+let stars = 0;
+let threshold = 500;
+let audioCtx = null;
+let musicPlaying = false;
+let musicInterval = null;
+
+function initAudio() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if (audioCtx.state === 'suspended') {
+    audioCtx.resume();
+  }
+}
+
+function playTone(freq, duration, type = 'sine', vol = 0.08) {
+  try {
+    initAudio();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + duration);
+  } catch (e) {}
+}
+
+function playSuccessSound() {
+  playTone(523.25, 0.12, 'triangle', 0.12);
+  setTimeout(() => playTone(659.25, 0.12, 'triangle', 0.12), 110);
+  setTimeout(() => playTone(783.99, 0.25, 'triangle', 0.14), 220);
+}
+
+function playErrorSound() {
+  playTone(240, 0.18, 'sawtooth', 0.08);
+  setTimeout(() => playTone(190, 0.25, 'sawtooth', 0.08), 160);
+}
+
+function toggleMusic() {
+  const btn = document.getElementById('musicBtn');
+  if (!musicPlaying) {
+    initAudio();
+    musicPlaying = true;
+    btn.textContent = '🎵 Музыка: Вкл';
+    btn.classList.add('active');
+    const melody = [523.25, 659.25, 783.99, 880.00, 783.99, 659.25, 587.33, 698.46];
+    let step = 0;
+    musicInterval = setInterval(() => {
+      if (!musicPlaying) return;
+      playTone(melody[step % melody.length], 0.35, 'sine', 0.035);
+      step++;
+    }, 450);
+  } else {
+    musicPlaying = false;
+    btn.textContent = '🎵 Музыка: Выкл';
+    btn.classList.remove('active');
+    clearInterval(musicInterval);
+  }
+}
+
+function speakEnglish(text) {
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-GB';
+    u.rate = 0.9;
+    window.speechSynthesis.speak(u);
+  }
+}
+
+function addStars(amount) {
+  stars += amount;
+  document.getElementById('starCount').textContent = stars;
+  updateCertificate();
+}
+
+function switchTab(tabId, btn) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  if (btn) btn.classList.add('active');
+  if (tabId === 'cert') updateCertificate();
+}
+
+// === ШПАРГАЛКА ===
+function renderCheatSheet() {
+  const grid = document.getElementById('vocabGrid');
+  grid.innerHTML = vocabList.map(item => `
+    <div class="vocab-card" onclick="speakEnglish('${item.en}')">
+      <span class="vocab-emoji">${item.emoji}</span>
+      <div class="vocab-en">🔊 ${item.en}</div>
+      <div class="vocab-ru">${item.ru}</div>
+    </div>
+  `).join('');
+}
+
+// === ИГРА 1: ПОЕЗДА A / AN ===
+let g1Index = 0;
+let g1Questions = [...trainWords].sort(() => Math.random() - 0.5);
+
+function renderGame1() {
+  const area = document.getElementById('game1Area');
+  document.getElementById('prog1').style.width = `${(g1Index / g1Questions.length) * 100}%`;
+
+  if (g1Index >= g1Questions.length) {
+    area.innerHTML = `
+      <div class="toy-stage">
+        <span class="big-emoji">🚂</span>
+        <div class="prompt-text">Все 10 слов распределены по поездам A и AN!</div>
+        <button class="btn btn-secondary" onclick="restartGame1()">🔄 Сыграть ещё раз (+200 ⭐)</button>
+      </div>`;
+    return;
+  }
+
+  const cur = g1Questions[g1Index];
+  area.innerHTML = `
+    <div class="toy-stage">
+      <span class="big-emoji">${cur.emoji}</span>
+      <div class="prompt-text">... ${cur.word} <span style="color:var(--muted); font-size:0.95rem;">(${cur.ru})</span></div>
+      <button class="btn btn-purple" onclick="speakEnglish('${cur.word}')">🔊 Послушать слово</button>
+    </div>
+    <div class="options-grid">
+      <button class="opt-btn" style="background:linear-gradient(135deg,#ffbe0b,#fb5607); box-shadow:0 5px 0 #b53d00;" onclick="checkGame1(this, 'a' === '${cur.art}', 'a ${cur.word}')">🚂 Поезд A → <b>a ${cur.word}</b></button>
+      <button class="opt-btn" style="background:linear-gradient(135deg,#ff006e,#8338ec); box-shadow:0 5px 0 #5616b8;" onclick="checkGame1(this, 'an' === '${cur.art}', 'an ${cur.word}')">🚂 Поезд AN → <b>an ${cur.word}</b></button>
+    </div>
+    <div id="fb1" class="feedback"></div>
+  `;
+}
+
+function checkGame1(btn, isCorrect, fullPhrase) {
+  const fb = document.getElementById('fb1');
+  if (isCorrect) {
+    document.querySelectorAll('#game1Area .opt-btn').forEach(b => b.disabled = true);
+    btn.classList.add('correct');
+    fb.className = 'feedback show ok';
+    fb.textContent = `✅ Верно! ${fullPhrase} (+20 ⭐)`;
+    playSuccessSound();
+    speakEnglish(fullPhrase);
+    addStars(20);
+    setTimeout(() => { g1Index++; renderGame1(); }, 1200);
+  } else {
+    btn.classList.add('wrong');
+    btn.disabled = true;
+    fb.className = 'feedback show err';
+    fb.textContent = '❌ Посмотри на первую букву слова: гласная (a, e, i, o, u) или согласная?';
+    playErrorSound();
+  }
+}
+
+function restartGame1() {
+  g1Index = 0;
+  g1Questions = [...trainWords].sort(() => Math.random() - 0.5);
+  renderGame1();
+}
+
+// === ИГРА 2: THIS IS / THAT IS ===
+let g2Index = 0;
+
+function renderGame2() {
+  const area = document.getElementById('game2Area');
+  document.getElementById('prog2').style.width = `${(g2Index / thisThatItems.length) * 100}%`;
+
+  if (g2Index >= thisThatItems.length) {
+    area.innerHTML = `
+      <div class="toy-stage">
+        <span class="big-emoji">👉</span>
+        <div class="prompt-text">Молодец! Все 8 предложений из Упр. 2 выполнены верно!</div>
+        <button class="btn btn-secondary" onclick="restartGame2()">🔄 Пройти заново (+160 ⭐)</button>
+      </div>`;
+    return;
+  }
+
+  const cur = thisThatItems[g2Index];
+  const distHtml = cur.dist === 'near'
+    ? `<div class="distance-visual"><span class="dist-near">👉 БЛИЗКО</span><span>${cur.emoji}</span></div>`
+    : `<div class="distance-visual"><span class="dist-far">👉 • • • • • ДАЛЕКО</span><span>${cur.emoji}</span></div>`;
+
+  area.innerHTML = `
+    <div class="toy-stage">
+      <div style="font-weight:900; color:#8338ec; margin-bottom:6px;">Задание ${cur.num} из 8 (${cur.ru})</div>
+      ${distHtml}
+      <div class="prompt-text">_________ ${cur.phrase}.</div>
+    </div>
+    <div class="options-grid">
+      <button class="opt-btn" style="background:linear-gradient(135deg,#00b894,#00cec9); box-shadow:0 5px 0 #00796b;" onclick="checkGame2(this, 'This is' === '${cur.ans}', 'This is ${cur.phrase}')">This is ${cur.phrase}</button>
+      <button class="opt-btn" style="background:linear-gradient(135deg,#ff006e,#fb5607); box-shadow:0 5px 0 #b5004e;" onclick="checkGame2(this, 'That is' === '${cur.ans}', 'That is ${cur.phrase}')">That is ${cur.phrase}</button>
+    </div>
+    <div id="fb2" class="feedback"></div>
+  `;
+}
+
+function checkGame2(btn, isCorrect, sentence) {
+  const fb = document.getElementById('fb2');
+  if (isCorrect) {
+    document.querySelectorAll('#game2Area .opt-btn').forEach(b => b.disabled = true);
+    btn.classList.add('correct');
+    fb.className = 'feedback show ok';
+    fb.textContent = `✅ Отлично! ${sentence}. (+20 ⭐)`;
+    playSuccessSound();
+    speakEnglish(sentence);
+    addStars(20);
+    setTimeout(() => { g2Index++; renderGame2(); }, 1250);
+  } else {
+    btn.classList.add('wrong');
+    btn.disabled = true;
+    fb.className = 'feedback show err';
+    fb.textContent = '❌ Подсказка: рядом — This is, далеко — That is!';
+    playErrorSound();
+  }
+}
+
+function restartGame2() {
+  g2Index = 0;
+  renderGame2();
+}
+
+// === ИГРА 3: БУКВА Oo [əʊ] или [ɒ] ===
+let g3Index = 0;
+let g3Questions = [...phonicsWords].sort(() => Math.random() - 0.5);
+
+function renderGame3() {
+  const area = document.getElementById('game3Area');
+  document.getElementById('prog3').style.width = `${(g3Index / g3Questions.length) * 100}%`;
+
+  if (g3Index >= g3Questions.length) {
+    area.innerHTML = `
+      <div class="toy-stage">
+        <span class="big-emoji">🔤</span>
+        <div class="prompt-text">Супер! Таблица из Упр. 4 заполнена без единой ошибки!</div>
+        <button class="btn btn-secondary" onclick="restartGame3()">🔄 Повторить слова (+250 ⭐)</button>
+      </div>`;
+    return;
+  }
+
+  const cur = g3Questions[g3Index];
+  area.innerHTML = `
+    <div class="toy-stage">
+      <span class="big-emoji">${cur.emoji}</span>
+      <div class="prompt-text" style="font-size:1.55rem; color:#8338ec;">${cur.word} <span style="font-size:0.95rem; color:var(--muted);">(${cur.ru})</span></div>
+      <button class="btn btn-purple" onclick="speakEnglish('${cur.word}')">🔊 Послушать произношение</button>
+    </div>
+    <div class="options-grid">
+      <button class="opt-btn" style="background:linear-gradient(135deg,#3a86ff,#00bbf9); box-shadow:0 5px 0 #005bb5;" onclick="checkGame3(this, 'ou' === '${cur.sound}', '${cur.word}')">Колонка <b>/əʊ/</b> (как в слове <i>Rose</i>)</button>
+      <button class="opt-btn" style="background:linear-gradient(135deg,#8338ec,#ff006e); box-shadow:0 5px 0 #5616b8;" onclick="checkGame3(this, 'o' === '${cur.sound}', '${cur.word}')">Колонка <b>/ɒ/</b> (как в слове <i>Bob</i>)</button>
+    </div>
+    <div id="fb3" class="feedback"></div>
+  `;
+}
+
+function checkGame3(btn, isCorrect, word) {
+  const fb = document.getElementById('fb3');
+  if (isCorrect) {
+    document.querySelectorAll('#game3Area .opt-btn').forEach(b => b.disabled = true);
+    btn.classList.add('correct');
+    fb.className = 'feedback show ok';
+    fb.textContent = `✅ Правильно! Слово «${word}» подходит в эту колонку! (+25 ⭐)`;
+    playSuccessSound();
+    speakEnglish(word);
+    addStars(25);
+    setTimeout(() => { g3Index++; renderGame3(); }, 1250);
+  } else {
+    btn.classList.add('wrong');
+    btn.disabled = true;
+    fb.className = 'feedback show err';
+    fb.textContent = '❌ Послушай слово ещё раз: тянется «оу» /əʊ/ или звучит краткий «о» /ɒ/?';
+    playErrorSound();
+  }
+}
+
+function restartGame3() {
+  g3Index = 0;
+  g3Questions = [...phonicsWords].sort(() => Math.random() - 0.5);
+  renderGame3();
+}
+
+// === ИГРА 4: КОНСТРУКТОР ДИАЛОГОВ WHOSE IS THIS? ===
+let g4Index = 0;
+let selectedWords = [];
+let bankWords = [];
+
+function initGame4Task() {
+  if (g4Index >= whoseTasks.length) return;
+  selectedWords = [];
+  bankWords = whoseTasks[g4Index].words.map((w, i) => ({ id: i, text: w })).sort(() => Math.random() - 0.5);
+}
+
+function renderGame4() {
+  const area = document.getElementById('game4Area');
+  document.getElementById('prog4').style.width = `${(g4Index / whoseTasks.length) * 100}%`;
+
+  if (g4Index >= whoseTasks.length) {
+    area.innerHTML = `
+      <div class="toy-stage">
+        <span class="big-emoji">🎲</span>
+        <div class="prompt-text">Браво! Все диалоги и скороговорка собраны!</div>
+        <button class="btn btn-secondary" onclick="restartGame4()">🔄 Собрать заново (+125 ⭐)</button>
+      </div>`;
+    return;
+  }
+
+  const task = whoseTasks[g4Index];
+  area.innerHTML = `
+    <div class="toy-stage">
+      <div class="prompt-text">Собери по-английски: «${task.ru}»</div>
+      <div class="sentence-slot">
+        ${selectedWords.length === 0 ? '<span style="color:#8338ec; font-weight:700;">Нажимай на слова ниже по порядку...</span>' :
+          selectedWords.map((w, i) => `<span class="word-chip" onclick="removeWord(${i})">${w.text}</span>`).join('')}
+      </div>
+      <div class="word-bank">
+        ${bankWords.map((w, i) => `<span class="word-chip" onclick="pickWord(${i})">${w.text}</span>`).join('')}
+      </div>
+      <button class="btn btn-primary" onclick="checkGame4()">✔️ Проверить</button>
+    </div>
+    <div id="fb4" class="feedback"></div>
+  `;
+}
+
+function pickWord(idx) {
+  const item = bankWords.splice(idx, 1)[0];
+  selectedWords.push(item);
+  playTone(440, 0.06, 'sine', 0.06);
+  renderGame4();
+}
+
+function removeWord(idx) {
+  const item = selectedWords.splice(idx, 1)[0];
+  bankWords.push(item);
+  playTone(350, 0.06, 'sine', 0.06);
+  renderGame4();
+}
+
+function checkGame4() {
+  const task = whoseTasks[g4Index];
+  const userSentence = selectedWords.map(w => w.text).join(' ');
+  const targetSentence = task.words.join(' ');
+  const fb = document.getElementById('fb4');
+
+  if (userSentence === targetSentence) {
+    fb.className = 'feedback show ok';
+    fb.textContent = `✅ Превосходно! ${targetSentence} (+25 ⭐)`;
+    playSuccessSound();
+    speakEnglish(targetSentence);
+    addStars(25);
+    setTimeout(() => {
+      g4Index++;
+      initGame4Task();
+      renderGame4();
+    }, 1500);
+  } else {
+    fb.className = 'feedback show err';
+    fb.textContent = '❌ Порядок слов не совпадает. Нажми на слово в рамке, чтобы убрать его.';
+    playErrorSound();
+  }
+}
+
+function restartGame4() {
+  g4Index = 0;
+  initGame4Task();
+  renderGame4();
+}
+
+// === СЕРТИФИКАТ ===
+function updateThreshold() {
+  threshold = parseInt(document.getElementById('starThresholdInput').value, 10);
+  document.getElementById('targetDisplay').textContent = threshold;
+  updateCertificate();
+}
+
+function updateCertificate() {
+  const nameVal = document.getElementById('studentNameInput').value.trim();
+  document.getElementById('certStudentName').textContent = nameVal || 'Ученик 3 класса';
+  document.getElementById('certStarsEarned').textContent = `${stars} из ${threshold}`;
+  document.getElementById('curStarsNotice').textContent = stars;
+  document.getElementById('reqStarsNotice').textContent = threshold;
+
+  const now = new Date();
+  document.getElementById('certDate').textContent = `Дата выдачи: ${now.toLocaleDateString('ru-RU')}`;
+
+  const certPaper = document.getElementById('certificatePrintable');
+  const lockNotice = document.getElementById('lockNotice');
+  const printBtn = document.getElementById('printCertBtn');
+
+  if (stars >= threshold) {
+    certPaper.classList.remove('cert-locked');
+    lockNotice.style.display = 'none';
+    printBtn.disabled = false;
+  } else {
+    certPaper.classList.add('cert-locked');
+    lockNotice.style.display = 'block';
+    printBtn.disabled = true;
+  }
+}
+
+// Инициализация
+renderCheatSheet();
+renderGame1();
+renderGame2();
+renderGame3();
+initGame4Task();
+renderGame4();
+updateCertificate();
+</script>
+</body>
+</html>
